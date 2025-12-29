@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>관리자 - 상품 등록</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
+    <style>
+        /* 기본 레이아웃 및 폰트 설정 */
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #333;
+        }
+
+        /* 메인 콘텐츠 영역 스타일 */
+        .admin-content {
+            padding: 20px;
+        }
+
+        /* 폼 컨테이너 (카드 스타일) - 패딩 축소 (40px -> 30px) */
+        .shop-form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* 타이틀 스타일 - 상단 여백 제거 및 하단 여백 조정 */
+        .form-title h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* 항목 간 간격 축소 (24px -> 15px) */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 5px; /* 라벨과 입력창 사이 간격도 약간 축소 */
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* 입력 필드 공통 스타일 - 높이 축소 (padding 12px -> 8px) */
+        .form-group input[type="text"],
+        .form-group select,
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        /* 파일 입력 래퍼 (버튼 옆에 배치하기 위함) */
+        .file-input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-delete-img {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .btn-delete-img:hover {
+            background-color: #c82333;
+        }
+
+        /* 파일 업로드 미리보기 스타일 */
+        .img-preview {
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            padding: 5px;
+            max-width: 200px; /* 미리보기 크기도 살짝 줄임 */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #fafafa;
+            display: block; /* 항상 공간 차지 */
+            min-height: 150px;
+            object-fit: contain;
+        }
+
+        /* CKEditor 아래 간격 */
+        .cke_chrome {
+            border-color: #ddd !important;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        /* 버튼 영역 스타일 - 여백 축소 */
+        .btn-area {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px; /* 40px -> 25px */
+            padding-top: 15px; /* 20px -> 15px */
+            border-top: 1px solid #eee;
+        }
+
+        .btn-submit, .btn-cancel {
+            padding: 10px 35px; /* 버튼 크기도 살짝 슬림하게 */
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-submit {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-cancel {
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #ddd;
+        }
+        .btn-cancel:hover {
+            background-color: #e2e6ea;
+            border-color: #cbd3da;
+        }
+        .input-inline {
+            display: flex;
+            gap: 10px;
+        }
+        .input-inline input {
+            width: 150px; /* 고정 폭 설정 */
+            flex-grow: 0;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="~{admin/adminLeft :: sidebar}"></div>
+
+<main class="admin-content">
+    <div class="sub-content-container">
+        <div class="shop-form-container">
+            <form th:action="@{/admin/dbShop/dbProductInput}" method="post" enctype="multipart/form-data" onsubmit="return removeCommasBeforeSubmit()">
+
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                <div class="form-title">
+                    <h2>상 품 등 록</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">카테고리</label>
+                    <select name="category" id="category">
+                        <option value="ENV">환경 센서</option>
+                        <option value="TEMP">온도 센서</option>
+                        <option value="SOUND">소음 센서</option>
+                        <option value="LIGHT">조도 센서</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">제품명</label>
+                    <input type="text" name="name" id="name" placeholder="예: 환경 센서 모듈" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="modelName">모델명</label>
+                    <input type="text" name="modelName" id="modelName" placeholder="예: ST-IAQ-07" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">가격 (원)</label>
+                    <div class="input-inline">
+                        <input type="text" name="price" id="price" placeholder="숫자만 입력 (콤마 자동 적용)" onkeyup="inputNumberFormat(this)" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="stock">재고수량 (개)</label>
+                    <div class="input-inline">
+                        <input type="text" name="stock" id="stock" value="0" onkeyup="inputNumberFormat(this)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="file">상품 이미지</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" name="file" id="file" accept="image/*" onchange="readURL(this);">
+                        <button type="button" class="btn-delete-img" onclick="clearImageUpload()">x 삭제</button>
+                    </div>
+                    <!-- 기본 이미지는 No Image로 설정 (프로젝트에 실제 no_image.png가 없다면 플레이스홀더 사용 추천) -->
+                    <!-- 여기서는 온라인 플레이스홀더를 기본값으로 사용 -->
+                    <img id="preview" class="img-preview" src="https://placehold.co/200x200?text=No+Image" alt="이미지 미리보기" />
+                </div>
+
+                <div class="form-group">
+                    <label for="description">상세 설명</label>
+                    <textarea name="description" id="description" rows="5"></textarea>
+                </div>
+
+                <div class="btn-area">
+                    <a th:href="@{/admin/dbShop/dbProductList}" class="btn-cancel">취소</a>
+                    <button type="submit" class="btn-submit">상품 등록</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script th:inline="javascript">
+
+    const contextPath = /*[[@{/}]]*/ "/";
+    /*]]>*/
+
+    var csrfToken = [[${_csrf.token}]];
+
+    CKEDITOR.replace('description', {
+        height: 400,
+        filebrowserUploadUrl: contextPath + 'admin/dbShop/imageUpload?_csrf=' + csrfToken,
+        enterMode: CKEDITOR.ENTER_BR,
+        versionCheck: false
+    });
+
+    function inputNumberFormat(obj) {
+        obj.value = comma(uncomma(obj.value));
+    }
+
+    function comma(str) {
+        str = String(str);
+        return str.replace(/(\d)(?=(?:\d{3})+(?!\d))/g, '$1,');
+    }
+
+    function uncomma(str) {
+        str = String(str);
+        return str.replace(/[^\d]+/g, '');
+    }
+
+    function removeCommasBeforeSubmit() {
+        const priceInput = document.getElementById('price');
+        const stockInput = document.getElementById('stock');
+
+        if (!priceInput.value) {
+            console.error('가격을 입력해주세요.');
+            priceInput.focus();
+            return false;
+        }
+
+        priceInput.value = uncomma(priceInput.value);
+        stockInput.value = uncomma(stockInput.value);
+        return true;
+    }
+
+    // [수정] 이미지 미리보기 기능
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var preview = document.getElementById('preview');
+                preview.src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // [신규] 이미지 업로드 취소 (초기화)
+    function clearImageUpload() {
+        const fileInput = document.getElementById('file');
+        const preview = document.getElementById('preview');
+
+        fileInput.value = ''; // 파일 선택 초기화
+        // 기본 No Image로 복구
+        preview.src = 'https://placehold.co/200x200?text=No+Image';
+    }
+
+    function toggleSidebar() {
+        const sidebar = document.querySelector('.admin-sidebar');
+        if(sidebar) {
+            sidebar.classList.toggle('active');
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+.container {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+/* 테이블 */
+table.table th, table.table td {
+  min-width: 120px; /* 최소 폭을 조금 넓힘 */
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+table.table td.address {
+  min-width: 200px; /* 주소 열 넓게 */
+}
+
+/* 버튼 그룹 스타일 */
+.admin-menu .btn {
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #495057;
+  border-color: #ced4da;
+  transition: all 0.2s;
+}
+
+.admin-menu .btn:hover {
+  color: #fff;
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.admin-menu .btn.active {
+  color: #fff;
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.admin-menu .btn + .btn {
+  margin-left: 0.5rem; /* 버튼 간격 조금 더 여유 */
+}
+
+/* 모달 */
+#toggleModal .modal-content {
+  padding: 10px 0 0 0;
+}
+
+#toggleModal .modal-title {
+  font-size: 1.2rem;
+}
+
+#toggleModal .btn-primary {
+  font-weight: 600;
+  padding: 0.45rem 1.2rem;
+}
+
+#toggleModal .btn-light {
+  border: 1px solid #dee2e6;
+}

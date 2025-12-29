@@ -1,0 +1,250 @@
+@charset "UTF-8";
+
+/* --- 1. 메인 비주얼 및 레이아웃 --- */
+.sub-visual {
+    width: 100%;
+    height: 300px; /* 높이 450px로 통일 */
+    margin-top: -80px;
+    background-repeat: no-repeat;
+    background-position: center 15%; /* 이미지 중심점 통일 */
+    background-size: cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.sub-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.sub-visual-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 130px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.sub-visual-content h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    min-height: 800px;
+}
+
+/* --- 2. 갤러리 그리드 --- */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    padding-bottom: 40px;
+}
+
+.gallery-item {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f8f9fa;
+    position: relative;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .img-wrapper img {
+    transform: scale(1.1);
+}
+
+.info-wrapper {
+    padding: 15px;
+}
+
+.info-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-meta {
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- 3. 유틸리티 (로딩, FAB) --- */
+#loading {
+    text-align: center;
+    padding: 20px;
+    display: none;
+}
+
+#sentinel {
+    height: 20px;
+    width: 100%;
+}
+
+/* 플로팅 버튼 (우측 하단 글쓰기) */
+.fab-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+    cursor: pointer;
+    z-index: 1000;
+    text-decoration: none;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.fab-btn:hover {
+    background-color: #0056b3;
+    transform: rotate(90deg);
+}
+
+/* --- 4. 모달 공통 스타일 --- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    animation: slideDown 0.3s ease-out;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.view-content {
+    max-width: 800px;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 { margin: 0; font-size: 1.5rem; color: #333; }
+
+.close-btn {
+    background: none; border: none; font-size: 2rem;
+    line-height: 1; cursor: pointer; color: #aaa; transition: color 0.2s;
+}
+.close-btn:hover { color: #000; }
+
+/* --- 5. 폼 스타일 --- */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #333; }
+.form-control {
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+    box-sizing: border-box; font-size: 1rem; transition: border-color 0.3s;
+}
+.form-control:focus { outline: none; border-color: #007bff; }
+textarea.form-control { height: 100px; resize: none; }
+.file-hint { font-size: 0.85rem; color: #888; margin-top: 5px; display: block; }
+
+/* --- 6. 상세보기 내부 --- */
+.view-body { display: flex; flex-direction: column; gap: 20px; }
+.view-img-area {
+    width: 100%; max-height: 500px; overflow: hidden;
+    background: #000; display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+}
+.view-img-area img { max-width: 100%; max-height: 500px; object-fit: contain; }
+.view-meta {
+    display: flex; justify-content: space-between; color: #666;
+    font-size: 0.95rem; padding-bottom: 10px; border-bottom: 1px solid #eee;
+}
+.view-desc {
+    white-space: pre-wrap; line-height: 1.6; color: #333;
+    background: #f8f9fa; padding: 20px; border-radius: 8px; min-height: 80px;
+}
+
+/* --- 7. 버튼 그룹 --- */
+.modal-btns { text-align: right; margin-top: 25px; display: flex; justify-content: flex-end; gap: 10px; }
+.btn { padding: 10px 20px; border: none; border-radius: 6px; font-weight: 500; cursor: pointer; transition: background-color 0.2s; font-size: 0.95rem; }
+.btn-submit { background: #007bff; color: white; }
+.btn-submit:hover { background: #0056b3; }
+.btn-cancel { background: #6c757d; color: white; }
+.btn-cancel:hover { background: #5a6268; }
+.btn-edit { background: #28a745; color: white; }
+.btn-edit:hover { background: #218838; }
+.btn-delete { background: #dc3545; color: white; }
+.btn-delete:hover { background: #c82333; }
+.btn-dark { background: #333; color: white; }
+.btn-dark:hover { background: #111; }
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .sub-visual { height: 250px; } /* 모바일에서는 높이 조정 */
+    .sub-visual-content h2 { font-size: 2rem; }
+    .gallery-container { grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); }
+    .fab-btn { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 24px; }
+    .modal-content { width: 95%; margin: 0; }
+}

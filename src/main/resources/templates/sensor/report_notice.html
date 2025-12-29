@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>센서 리포트 안내</title>
+
+  <!-- 공통 레이아웃 -->
+  <link rel="stylesheet" th:href="@{/css/layout.css}">
+
+  <style>
+    .report-notice-wrap {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 40px 30px;
+      text-align: center;
+    }
+
+    .report-notice-wrap h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .report-notice-wrap p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .report-video-box {
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    .notice-sub {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div th:replace="~{include/header :: header}"></div>
+
+<main class="report-notice-wrap">
+
+  <h1>📊 센서 리포트 안내</h1>
+
+  <p>
+    현재 센서 리포트 페이지는<br>
+    <strong>대량 데이터 통계 처리로 인한 서버 부하 문제</strong>로 인해<br>
+    일시적으로 상세 통계 기능을 제공하지 않고 있습니다.
+  </p>
+
+  <p>
+    시스템 안정화 및 성능 개선을 진행 중이며,<br>
+    해당 기간 동안 아래 안내 영상을 통해<br>
+    센서 리포트 구성 및 분석 흐름을 대신 소개드립니다.
+  </p>
+
+  <!-- 안내 영상 -->
+  <div class="report-video-box">
+    <video controls autoplay muted playsinline>
+      <source th:src="@{/video/report_notice.mp4}" type="video/mp4">
+      브라우저가 video 태그를 지원하지 않습니다.
+    </video>
+  </div>
+
+  <p class="notice-sub">
+    ※ 본 조치는 시스템 안정화를 위한 임시 조치이며,<br>
+    추후 최적화된 형태로 리포트 기능이 재개될 예정입니다.
+  </p>
+
+</main>
+
+<!-- FOOTER -->
+<div th:replace="~{include/footer :: footer}"></div>
+
+</body>
+</html>

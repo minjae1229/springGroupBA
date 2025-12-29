@@ -1,0 +1,226 @@
+/* * company.css
+ * 회사소개 페이지 전용 스타일
+ */
+
+/* ======== 1. 서브 비주얼 (공통) ======== */
+.sub-visual {
+    width: 100%;
+    height: 450px;
+    margin-top: -80px; /* 헤더 공백 제거 */
+    background-size: cover;
+    background-position: center 15%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+}
+
+.sub-visual::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* 어둡게 처리 */
+    z-index: 1;
+}
+
+.sub-visual-content {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.sub-visual-content h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sub-visual-content p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* ======== 2. 서브 컨텐츠 공통 (공통) ======== */
+.sub-content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.company-section {
+    margin-bottom: 80px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-align: center;
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.section-intro {
+    font-size: 1.0rem;
+    text-align: center;
+    color: #555;
+    line-height: 1.7;
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+/* ======== 3. Mission to BizForce ======== */
+.mission-image {
+    text-align: center;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+.mission-image img {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+}
+
+/* ======== 4. 3 ways to Success ======== */
+.ways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+.way-item {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.way-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+.way-item h4 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    margin: 20px 0 10px 0;
+}
+.way-item p {
+    font-size: 1rem;
+    color: #555;
+    padding: 0 20px 20px 20px;
+    line-height: 1.6;
+}
+
+/* ======== 5. 인증 및 수상 ======== */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.cert-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.cert-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* 이미지가 잘리지 않도록 contain 사용 */
+    display: block;
+}
+
+/* ======== 6. History ======== */
+.history-timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    border-left: 3px solid #007bff;
+    padding-left: 40px;
+}
+.history-year-group {
+    position: relative;
+    margin-bottom: 40px;
+}
+.history-year-group h4 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #007bff;
+    margin: 0 0 15px 0;
+    position: relative;
+}
+/* 연도를 나타내는 원 */
+.history-year-group h4::before {
+    content: '';
+    position: absolute;
+    left: -53px; /* 40px padding + 3px border + 10px half-width */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: #007bff;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #007bff;
+}
+
+.history-year-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.history-year-group li {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 20px;
+}
+.history-year-group li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #777;
+    font-weight: bold;
+}
+
+/* ======== 7. 반응형 ======== */
+@media (max-width: 992px) {
+    .ways-grid {
+        grid-template-columns: 1fr;
+    }
+    .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sub-visual {
+        height: 250px;
+    }
+    .sub-visual-content h2 {
+        font-size: 2.2rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+    .history-timeline {
+        padding-left: 20px;
+    }
+    .history-year-group h4::before {
+        left: -33px; /* 20px padding + 3px border + 10px half-width */
+    }
+}

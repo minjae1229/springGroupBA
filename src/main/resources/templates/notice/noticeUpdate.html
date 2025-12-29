@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>그린소프트</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/pds.css}">
+    <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+</head>
+<body>
+<div th:replace="~{include/header :: header}"></div>
+
+<main class="main-content">
+    <!-- [수정] 배경 이미지 경로에 @{...} 적용 -->
+    <section class="sub-visual" th:style="'background-image: url(' + @{/images/content/img_visual01.jpg} + ');'">
+        <div class="sub-visual-content">
+            <h2>공지사항</h2>
+        </div>
+    </section>
+
+    <div class="sub-content-container">
+        <div class="pds-form-container">
+            <!-- [수정] action 경로에 @{...} 적용 -->
+            <form th:action="@{/notice/noticeUpdate}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id" th:value="${dto.id}">
+                <input type="hidden" name="page" th:value="${pageRequestDTO.page}">
+                <input type="hidden" name="type" th:value="${pageRequestDTO.type}">
+                <input type="hidden" name="keyword" th:value="${pageRequestDTO.keyword}">
+
+                <!-- 상단 고정 옵션 -->
+                <div class="form-group">
+                    <label class="form-label" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                        <input type="checkbox" name="fixed" value="true" style="width:20px; height:20px;" th:checked="${dto.isFixed()}">
+                        <span class="text-danger">📢 상단 고정 (중요 공지)</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">제목</label>
+                    <input type="text" name="title" class="form-control" th:value="${dto.title}" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">내용</label>
+                    <textarea name="content" id="content" class="form-control">[[${dto.content}]]</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">공개 여부</label>
+                    <select name="openSw" class="form-select">
+                        <option value="OK" th:selected="${dto.openSw == 'OK'}">공개</option>
+                        <option value="NO" th:selected="${dto.openSw == 'NO'}">비공개</option>
+                    </select>
+                </div>
+
+                <!-- 기존 파일 목록 (삭제 선택) -->
+                <div class="form-group" th:if="${dto.fileCount > 0}">
+                    <label class="form-label">기존 파일 (체크 시 삭제)</label>
+                    <div class="file-list">
+                        <div th:each="file : ${dto.files}" class="file-item">
+                            <span class="file-info">📄 [[${file.originalFileName}]]</span>
+                            <label class="file-delete-check">
+                                <input type="checkbox" name="deleteFiles" th:value="${file.id}"> 삭제
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 새 파일 추가 -->
+                <div class="form-group">
+                    <label class="form-label">새 첨부파일 추가</label>
+                    <input type="file" name="uploadFiles" class="form-control" multiple>
+                </div>
+
+                <div class="btn-area">
+                    <!-- [수정] href 경로에 @{...} 적용 -->
+                    <a th:href="@{/notice/noticeContent(id=${dto.id}, page=${pageRequestDTO.page}, type=${pageRequestDTO.type}, keyword=${pageRequestDTO.keyword})}" class="btn-cancel">취소</a>
+                    <button type="submit" class="btn-submit">수정 완료</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{include/footer :: footer}"></div>
+<th:block th:replace="~{include/messageScript :: alertFragment}"></th:block>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    const contextPath = /*[[@{/}]]*/ "/";
+    /*]]>*/
+
+    var csrfToken = [[${_csrf.token}]];
+
+    CKEDITOR.replace('content', {
+        height: 400,
+        filebrowserUploadUrl: contextPath + 'notice/imageUpload?_csrf=' + csrfToken,
+        enterMode: CKEDITOR.ENTER_BR,
+        shiftEnterMode: CKEDITOR.ENTER_P,
+        autoParagraph: false,
+        versionCheck: false
+    });
+</script>
+</body>
+</html>

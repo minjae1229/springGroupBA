@@ -1,0 +1,330 @@
+/* ======== 기본 스타일링 ======== */
+body {
+    margin: 0;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ======== 1. 헤더 (고정) ======== */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 30px; /* 실제 높이가 100px 넘음 */
+    box-sizing: border-box;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-navigation ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.header-utils,
+.main-navigation li {
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+.header-btn {
+    display: inline-block;
+    padding: 0; /* 링크처럼 보이게 패딩 제거 */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem; /* 기본 글꼴 크기 */
+    font-family: inherit;
+    color: inherit; /* 부모 요소의 색상 상속 */
+    font-weight: 500;
+}
+
+.greensoft-logo {
+        width: 150px; /* 너비를 150픽셀로 설정 */
+        height: auto; /* 높이는 비율에 맞춰 자동 조절 */
+}
+
+/* ======== 2. 메인 컨텐츠 ======== */
+.main-content {
+    padding-top: 120px; /* 헤더 실제 높이에 맞춰 조정 */
+}
+
+/* ======== 3. 푸터 ======== */
+.site-footer {
+    background-color: #222222;
+    color: #aaaaaa;
+    padding: 30px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.site-footer .copyright {
+    color: #ffffff;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ======== 4. Hero (Swiper 배너) ======== */
+.hero-slider {
+    max-width: 100%;
+    height: 800px;
+    position: relative;
+    margin-top: -80px;
+}
+
+.hero-slider .swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slider .swiper-slide {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    padding-left: 10%;
+    box-sizing: border-box;
+    width: 100%;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content h1,
+.hero-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.view-more-btn {
+    display: inline-block;
+    border: 1px solid #333;
+    padding: 12px 40px;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.view-more-btn:hover {
+    background-color: #ffffff;
+    color: #333;
+}
+
+.hero-slider .swiper-pagination {
+    position: absolute;
+    bottom: auto;
+    width: auto;
+
+    left: 10%;
+
+    top: 65%;
+
+    --swiper-pagination-color: #333333;
+    --swiper-pagination-bullet-inactive-color: #aaaaaa;
+}
+
+.swiper-pagination-bullet {
+    background-color: var(--swiper-pagination-bullet-inactive-color);
+    opacity: 0.8;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: var(--swiper-pagination-color);
+    opacity: 1;
+}
+
+/* ======== 5. WHY SELECT BizForce (기존 코드) ======== */
+.why-select-section {
+    padding: 80px 10%;
+    text-align: center;
+    background-color: #fff;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 60px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+}
+
+.feature-item h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.feature-item p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ======== 6. Promo Links (Grid) ======== */
+.promo-links-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 400px);
+}
+
+.promo-link-item {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.promo-link-item:hover {
+    transform: scale(1.03);
+}
+
+.promo-link-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1));
+    z-index: 1;
+}
+
+.promo-text {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+}
+
+.promo-text h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.promo-text p {
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+#promo-solution {
+    background-image: url('../images/main/img_about01.jpg');
+}
+
+#promo-business {
+    background-image: url('../images/main/img_about02.jpg');
+}
+
+#promo-technology {
+    background-image: url('../images/main/img_about03.jpg');
+}
+
+#promo-faq {
+    background-image: url('../images/main/img_about04.jpg');
+}
+
+.main-navigation .dropdown > a {
+    position: relative;
+}
+.main-navigation .dropdown > a::after {
+    content: ' ▼';
+    font-size: 0.6em;
+    position: absolute;
+    top: 2px;
+    right: -12px;
+}
+
+.main-navigation .dropdown {
+    position: relative;
+}
+
+.main-navigation .dropdown-menu {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    min-width: 110px;
+    z-index: 1000;
+    padding: 5px 0;
+    list-style: none;
+    margin: 0;
+}
+
+.main-navigation .dropdown:hover .dropdown-menu {
+    display: block; /* (필수) 마우스 올리면 표시 */
+}
+
+.main-navigation .dropdown-menu li {
+    margin: 0;
+}
+.main-navigation .dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+.main-navigation .dropdown-menu a:hover {
+    background-color: #f4f4f4;
+}
+
+.main-navigation > ul > li.active > a {
+    color: #007bff;
+    font-weight: 700;
+    border-bottom: 2px solid #007bff;
+}
+
+.main-navigation .dropdown:hover.active > a {
+    color: #007bff;
+    font-weight: 700;
+    border-bottom: 2px solid #007bff;
+}

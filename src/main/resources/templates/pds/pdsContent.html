@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
+<head>
+    <meta charset="UTF-8">
+    <title>그린소프트 - 자료실</title>
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/pds.css}">
+</head>
+<body>
+
+<div th:replace="~{include/header :: header}"></div>
+
+<main class="main-content">
+    <!-- 배경 이미지 경로에 @{...} 적용 -->
+    <section class="sub-visual" th:style="'background-image: url(' + @{/images/content/img_visual01.jpg} + ');'">
+        <div class="sub-visual-content">
+            <h2>자료실</h2>
+        </div>
+    </section>
+
+    <div class="sub-content-container">
+        <div class="pds-form-container">
+            <div class="view-header">
+                <!-- 블라인드 관련 로직 제거 -->
+                <h3 class="view-title">[[${dto.title}]]</h3>
+                <div class="view-meta">
+                    <span>👤 [[${dto.writerName}]]</span>
+                    <span th:if="${dto.regDate != null}">📅 [[${#temporals.format(dto.regDate, 'yyyy-MM-dd HH:mm')}]]</span>
+                    <span>👁️ [[${dto.readNum}]]</span>
+                    <!-- 신고 버튼 제거됨 -->
+                </div>
+            </div>
+
+            <!-- 블라인드 체크 및 메시지 제거, 본문만 출력 -->
+            <div class="view-content">[[${dto.content}]]</div>
+
+            <div class="view-files" th:if="${dto.fileCount > 0}">
+                <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: #333;">💾 첨부파일</h4>
+                <div th:each="file : ${dto.files}" style="margin-bottom: 3px;">
+                    <a th:href="@{/pds/download/{id}(id=${file.id})}" class="file-link" style="display: flex; align-items: center; gap: 5px;">
+                        📄 <span th:text="${file.originalFileName}"></span>
+                        <span style="color: #888; font-size: 0.8rem;">([[${file.fileSizeStr}]])</span>
+                    </a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px; margin-top: 30px;">
+                <div style="display: inline-flex; gap: 15px; align-items: center;">
+                    <a th:href="@{/pds/vote/{id}(id=${dto.id}, type='good')}" style="text-decoration: none; text-align: center; cursor: pointer; border: 1px solid #007bff; padding: 8px 20px; border-radius: 50px; transition: 0.3s;">
+                        <span style="font-size: 1.2rem;">👍</span> <span style="font-weight: bold; color: #007bff; font-size: 1.1rem; margin-left: 5px;">[[${dto.good}]]</span>
+                    </a>
+                    <a th:href="@{/pds/vote/{id}(id=${dto.id}, type='bad')}" style="text-decoration: none; text-align: center; cursor: pointer; border: 1px solid #dc3545; padding: 8px 20px; border-radius: 50px; transition: 0.3s;">
+                        <span style="font-size: 1.2rem;">👎</span> <span style="font-weight: bold; color: #dc3545; font-size: 1.1rem; margin-left: 5px;">[[${dto.bad}]]</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="btn-area" style="margin-bottom: 40px; border-top:none;">
+                <a th:href="@{/pds/pdsList(page=${requestDTO.page}, type=${requestDTO.type}, keyword=${requestDTO.keyword})}" class="btn-cancel">목록</a>
+                <th:block sec:authorize="isAuthenticated()" th:if="${#authentication.name == dto.writerEmail or #authorization.expression('hasRole(''ADMIN'')')}">
+                    <a th:href="@{/pds/pdsUpdate(id=${dto.id}, page=${requestDTO.page}, type=${requestDTO.type}, keyword=${requestDTO.keyword})}" class="btn-submit">수정</a>
+                    <form th:action="@{/pds/delete}" method="post" style="display:inline;" onsubmit="return confirm('정말 삭제하시겠습니까?');">
+                        <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <input type="hidden" name="id" th:value="${dto.id}">
+                        <button type="submit" class="btn-cancel" style="background-color: #dc3545; color: white; border: none;">삭제</button>
+                    </form>
+                </th:block>
+            </div>
+
+            <!-- 댓글 섹션 -->
+            <div class="reply-section">
+                <div class="reply-count">💬 댓글 ([[${#lists.size(replyList)}]])</div>
+
+                <div class="reply-form-box">
+                    <form th:action="@{/pds/reply/register}" method="post">
+                        <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <input type="hidden" name="pdsId" th:value="${dto.id}">
+                        <textarea name="content" class="reply-textarea" placeholder="댓글을 남겨보세요." required></textarea>
+                        <div class="reply-form-footer">
+                            <button type="submit" class="btn-reply-submit">등록</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="reply-list" style="margin-top: 20px;">
+                    <div th:each="reply : ${replyList}"
+                         class="reply-item"
+                         th:classappend="${reply.depth > 0} ? 'is-child' : ''"
+                         th:style="'padding-left: ' + (${reply.depth} * 30) + 'px;'">
+
+                        <div class="reply-container">
+
+                            <div class="reply-line" th:if="${reply.depth > 0}"></div>
+
+                            <div class="reply-avatar">
+                                <!-- 1. 작성자의 프로필 사진이 있는 경우 -->
+                                <img th:if="${reply.photoName != null and reply.photoName != 'noimage.jpg'}"
+                                     th:src="@{'/upload/member/' + ${reply.photoName}}"
+                                     alt="user"
+                                     style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover;">
+
+                                <!-- 2. 프로필 사진이 없거나 기본 이미지인 경우 -->
+                                <img th:unless="${reply.photoName != null and reply.photoName != 'noimage.jpg'}"
+                                     src="https://placehold.co/45x45/e9ecef/666666?text=U"
+                                     alt="user"
+                                     style="width: 45px; height: 45px; border-radius: 50%;">
+                            </div>
+
+                            <div class="reply-body">
+                                <div class="reply-header">
+                                    <div class="reply-info">
+                                        <span class="reply-writer" th:text="${reply.writerName}">작성자</span>
+                                        <span class="reply-date">
+                                            [[${#temporals.format(reply.modDate, 'yyyy-MM-dd HH:mm')}]]
+                                            <span th:if="${reply.regDate != reply.modDate}" style="font-size:0.8em; color:#aaa;">(수정됨)</span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="reply-content-view">
+                                    <!-- 블라인드 체크 제거 -->
+                                    <div class="reply-text" th:if="${reply.isRemoved}" style="color: #999; font-style: italic;">삭제된 댓글입니다.</div>
+                                    <div class="reply-text" th:unless="${reply.isRemoved}" th:text="${reply.content}"></div>
+                                </div>
+
+                                <div class="reply-edit-form" style="display: none;">
+                                    <form th:action="@{/pds/reply/update}" method="post">
+                                        <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                        <input type="hidden" name="id" th:value="${reply.id}">
+                                        <input type="hidden" name="pdsId" th:value="${dto.id}">
+                                        <textarea name="content" class="reply-textarea" style="border:1px solid #007bff; background:#fff;" required>[[${reply.content}]]</textarea>
+                                        <div class="reply-form-footer" style="justify-content: flex-start; gap: 10px;">
+                                            <button type="submit" class="btn-reply-submit">수정완료</button>
+                                            <button type="button" class="btn-sm" onclick="toggleEditForm(this)">취소</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="reply-actions" th:unless="${reply.isRemoved}">
+                                    <button type="button" class="action-btn" onclick="toggleNestedReplyForm(this)">💬 답글</button>
+                                    <div class="ml-auto" style="display: flex; gap: 10px;">
+                                        <!-- 댓글 신고 버튼 제거됨 -->
+                                        <th:block sec:authorize="isAuthenticated()" th:if="${#authentication.name == dto.writerEmail or #authorization.expression('hasRole(''ADMIN'')')}">
+                                            <button type="button" class="action-btn" onclick="toggleEditForm(this)">✏️ 수정</button>
+                                            <form th:action="@{/pds/reply/delete}" method="post" style="display:inline;">
+                                                <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                                <input type="hidden" name="replyId" th:value="${reply.id}">
+                                                <input type="hidden" name="pdsId" th:value="${dto.id}">
+                                                <button type="submit" class="action-btn delete" onclick="return confirm('삭제하시겠습니까?');">🗑️ 삭제</button>
+                                            </form>
+                                        </th:block>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nested-reply-box">
+                            <form th:action="@{/pds/reply/register}" method="post">
+                                <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <input type="hidden" name="pdsId" th:value="${dto.id}">
+                                <input type="hidden" name="parentId" th:value="${reply.id}">
+                                <textarea name="content" class="reply-textarea" placeholder="답글을 입력하세요." required style="background: #fff;"></textarea>
+                                <div class="reply-form-footer">
+                                    <button type="submit" class="btn-reply-submit">답글 등록</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{include/footer :: footer}"></div>
+<th:block th:replace="~{include/messageScript :: alertFragment}"></th:block>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    const contextPath = /*[[@{/}]]*/ "/";
+    /*]]>*/
+
+    function toggleNestedReplyForm(btn) {
+        const item = btn.closest('.reply-item');
+        const formBox = item.querySelector('.nested-reply-box');
+        if (formBox.style.display === 'block') {
+            formBox.style.display = 'none';
+            btn.innerText = '💬 답글';
+            btn.style.color = '#888';
+        } else {
+            formBox.style.display = 'block';
+            btn.innerText = '❌ 닫기';
+            btn.style.color = '#333';
+        }
+    }
+    function toggleEditForm(btn) {
+        const item = btn.closest('.reply-body');
+        const viewDiv = item.querySelector('.reply-content-view');
+        const editDiv = item.querySelector('.reply-edit-form');
+        if (editDiv.style.display === 'none') {
+            viewDiv.style.display = 'none';
+            editDiv.style.display = 'block';
+        } else {
+            viewDiv.style.display = 'block';
+            editDiv.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+#server:
+#  port: 9090
+#  servlet:
+#    encoding:
+#      charset: UTF-8
+#      enabled: true
+#      force: true
+
+spring:
+  application:
+    name: springGroupBA
+
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+
+  thymeleaf:
+    cache: false
+
+  # 데이터베이스 설정
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    #    url: jdbc:mysql://localhost:3306/springgroupba
+    url: jdbc:mysql://localhost:3306/springGroupBA?allowLoadLocalInfile=true&allowLocalInfile=true
+
+    username: root
+    password: cjgreen
+    #password: 1234
+
+  # JPA 설정
+  jpa:
+    open-in-view: true
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    show-sql: false
+    #    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
+    #        format_sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  # 시큐리티 설정
+  security:
+    user:
+      name: admin@green.com
+      password: 1234
+
+  # 파일 업로드 용량 설정
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 30MB
+
+
+  # Email setting
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: engo101010@gmail.com
+    password: fpjg zjja ubgw cvyj
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    default-encoding: UTF-8
+
+  mvc:
+    locale: ko_KR
+    locale-resolver: fixed
+    http:
+      encoding:
+        charset: UTF-8
+        enabled: true
+        force: true
+
+# 파일 저장 경로
+org:
+  zerock:
+    upload:
+      path: D:/springbootProject/springGroup/springGroupBA/upload/
+      #path: C:/springbootProject/springGroup/springGroupBA/upload/
+
+# 로그 설정
+logging:
+  level:
+    org:
+      hibernate: OFF
+#        type:
+#          descriptor:
+#            sql: trace
+
+# 네이버 지도 API
+ncp:
+  client-id: "azkvtfuuoa"
+  client-secret: "K3QJYUGHZPMShmwcTcXwaViYRY5XewLGzUnOaCMz"
+
+# 공공데이터 API(화재)
+api:
+  public-data:
+    base-url: "https://api.odcloud.kr/api"
+    key : "48e655652821e51ee7ec59d0e37a7b67b8dc56275633a1abc30b7f22034a5e0b"
+
+# 포트원 결제 API
+portOne:
+  code: imp50352711
+
+# kakao login을 위한 key setting
+kakao:
+  client:
+    id: b00d700dd621b74d4f2108e934417e2d
+    secret: 6af64cedf0822f098805a6c2341c3ed2
+  redirect:
+    url: http://49.142.157.252/springGroupBA/member/kakaoLogin
+  logout:
+    url: http://49.142.157.252/springGroupBA//member/kakaoLogout
+    #49.142.157.252
+
+# ----------------------------------------------------- SET GLOBAL local_infile = 1;
+# 외부 CSV 기반 설정
+# ----------------------------------------------------- SHOW VARIABLES LIKE 'local_infile';
+sensor:
+  csv-path: D:/springbootProject/springGroup/springGroupBA/sensor-data/sensor.csv
+  #csv-path: C:/springbootProject/springGroup/springGroupBA/sensor-data/sensor.csv

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+  <th:block th:if="${userCsrf}">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+  </th:block>
+
+  <meta charset="UTF-8">
+  <title>그린소프트</title>
+  <link rel="stylesheet" th:href="@{/css/layout.css}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+</head>
+<body>
+
+<div th:replace="~{include/header :: header}"></div>
+
+<main class="main-content">
+
+  <section class="hero-slider">
+    <div class="swiper">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide"
+             th:style="'background-image: url(' + @{/images/main/img_visual01.jpg} + ');'">
+          <div class="hero-content">
+            <h1>BizMonitor</h1>
+            <p>그린모니터는 제조공정 및 사무실 환경을<br>실시간 모니터링 하기 위한 통합 솔루션입니다.</p>
+            <a th:href="@{/content/solution}" class="view-more-btn">VIEW MORE</a>
+          </div>
+        </div>
+
+        <div class="swiper-slide"
+             th:style="'background-image: url(' + @{/images/main/img_visual02.jpg} + ');'">
+          <div class="hero-content">
+            <h2>BizLineScanTool</h2>
+            <p>그린라인스캔툴은 고속의 연속 롤에서 제작된<br>웹 재료로부터 실시간 정밀 결함을 검출을 하는 시스템입니다.</p>
+<!--            <a href="#" class="view-more-btn">VIEW MORE</a>-->
+          </div>
+        </div>
+
+        <div class="swiper-slide"
+             th:style="'background-image: url(' + @{/images/main/img_visual03.jpg} + ');'">
+          <div class="hero-content">
+            <h2>BizTrigger</h2>
+            <p>비즈트리거는 실시간 고속 이동체를 스캔하기<br>위한 라인 스캔 카메라 시스템입니다...</p>
+<!--            <a href="#" class="view-more-btn">VIEW MORE</a>-->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="swiper-pagination"></div>
+
+    </div>
+  </section>
+
+  <section class="why-select-section">
+    <h3 class="section-title">WHY SELECT BizForce</h3>
+    <div class="features-grid">
+      <div class="feature-item">
+        <img th:src="@{/images/main/icon_special.svg}" alt="Special Icon" class="feature-icon">
+        <h4>SPECIAL</h4>
+        <p>시스템자동화 외에<br>다양한 AI기술을 보유하고 있습니다.</p>
+      </div>
+      <div class="feature-item">
+        <img th:src="@{/images/main/icon_support.svg}" alt="Support Icon" class="feature-icon">
+        <h4>SUPPORT</h4>
+        <p>국내 RPA 및 AI 전문가들의<br>상시적이고 신속한 지원이 가능합니다.</p>
+      </div>
+      <div class="feature-item">
+        <img th:src="@{/images/main/icon_security.svg}" alt="Security Icon" class="feature-icon">
+        <h4>SECURITY</h4>
+        <p>보안에 민감한 금융기업도<br>지능형 RPA를 선택했습니다.</p>
+      </div>
+      <div class="feature-item">
+        <img th:src="@{/images/main/icon_scalability.svg}" alt="Scalability Icon" class="feature-icon">
+        <h4>SCALABILITY</h4>
+        <p>복잡하고 다양한 형태의 업무도<br>그린소프트에서는 처리할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-links-section">
+    <a th:href="@{/content/solution}" class="promo-link-item" id="promo-solution">
+      <div class="promo-text">
+        <h3>SOLUTION</h3>
+        <p>그린소프트 솔루션 기술을 소개합니다.</p>
+      </div>
+    </a>
+    <a th:href="@{/content/business}" class="promo-link-item" id="promo-business">
+      <div class="promo-text">
+        <h3>BUSINESS</h3>
+        <p>IT 시스템 설계 구축부터 비즈니스까지 한번에!</p>
+      </div>
+    </a>
+    <a th:href="@{/content/technology}" class="promo-link-item" id="promo-technology">
+      <div class="promo-text">
+        <h3>TECHNOLOGY</h3>
+        <p>미래를 준비하는 기업에게 그린소프트 기술은 추천입니다.</p>
+      </div>
+    </a>
+    <a th:href="@{/content/contact}" class="promo-link-item" id="promo-faq">
+      <div class="promo-text">
+        <h3>Contact</h3>
+        <p>찾아오시는 길</p>
+      </div>
+    </a>
+  </section>
+
+</main>
+
+<div th:replace="~{include/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  const heroSwiper = new Swiper('.hero-slider .swiper', {
+      autoplay: {
+          delay: 5000,
+          disableOnInteraction: false,
+      },
+      loop: true,
+      pagination: {
+          el: '.hero-slider .swiper-pagination',
+          clickable: true,
+      }
+  });
+</script>
+
+</body>
+</html>

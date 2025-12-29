@@ -1,0 +1,386 @@
+@charset "UTF-8";
+
+/* =========================================
+   1. 공통 레이아웃
+   ========================================= */
+
+/* 서브 비주얼 */
+.sub-visual {
+    width: 100%; height: 300px; margin-top: -80px;
+    background-repeat: no-repeat; background-position: center; background-size: cover;
+    position: relative; display: flex; align-items: center; justify-content: center;
+    text-align: center; color: #fff;
+}
+.sub-visual::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); }
+.sub-visual-content { position: relative; z-index: 1; padding-top: 40px; }
+.sub-visual-content h2 { font-size: 3rem; font-weight: 700; margin-bottom: 20px; letter-spacing: 2px; }
+.sub-visual-content p { font-size: 1.2rem; line-height: 1.6; opacity: 0.9; }
+
+/* 메인 컨테이너 */
+.sub-content-container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+
+
+/* =========================================
+   2. 검색 및 필터 (Search Bar)
+   ========================================= */
+
+.shop-search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* 왼쪽: 카테고리, 오른쪽: 검색창 */
+    flex-wrap: wrap; /* 화면이 좁을 때만 줄바꿈 */
+    gap: 20px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+
+/* 카테고리 체크박스 그룹 - 구분선 제거 및 한 줄 정렬 */
+.category-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    /* 기존의 border-bottom, padding-bottom 제거 */
+}
+
+.category-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.category-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #007bff; /* 체크 시 파란색 */
+    cursor: pointer;
+}
+
+/* 검색어 입력 및 버튼 영역 */
+.search-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-inputs input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 1rem;
+    outline: none;
+}
+
+.btn-search {
+    padding: 8px 25px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-search:hover { background-color: #000; }
+
+
+/* =========================================
+   3. 쇼핑몰 목록 (List)
+   ========================================= */
+
+/* 상단 액션 바 */
+.action-bar {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.btn-add-product {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn-add-product:hover { background-color: #0056b3; }
+
+/* 상품 그리드 */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+/* 상품 카드 */
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: #fff;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-color: #cce5ff;
+}
+
+/* 품절 상태 스타일 */
+.product-card.soldout-item {
+    opacity: 0.7;
+}
+.product-card.soldout-item a {
+    cursor: default;
+}
+
+/* 상품 이미지 영역 */
+.product-img {
+    width: 100%;
+    height: 220px;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid #f1f1f1;
+    position: relative; /* 품절 마스크 위치 기준 */
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.product-card:hover .product-img img {
+    transform: scale(1.05);
+}
+
+/* 품절 마스크 */
+.soldout-mask {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.soldout-text {
+    background: #333;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* 상품 정보 영역 */
+.product-info { padding: 20px; }
+
+.product-cat {
+    font-size: 0.85rem;
+    color: #007bff;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #333;
+    line-height: 1.4;
+    height: 44px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.product-model {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #333;
+    text-align: right;
+    margin-top: 10px;
+}
+
+/* 데이터 없음 메시지 */
+.no-data {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 0;
+    color: #999;
+    font-size: 1.1rem;
+}
+
+
+/* =========================================
+   4. 페이징 (Pagination)
+   ========================================= */
+
+.pds-pagination { margin-top: 50px; display: flex; justify-content: center; }
+.pds-pagination ul { list-style: none; padding: 0; display: flex; gap: 5px; }
+.pds-pagination li a {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border: 1px solid #eee; border-radius: 50%;
+    text-decoration: none; color: #555;
+    transition: 0.2s;
+}
+.pds-pagination li a:hover { background-color: #f5f5f5; }
+.pds-pagination li.active a {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   5. 상품 등록 페이지 (Form)
+   ========================================= */
+
+.shop-form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.form-group { margin-bottom: 25px; }
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 1rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="file"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 200px;
+    line-height: 1.6;
+}
+
+.shop-form-container button.btn-submit {
+    width: 100%;
+    padding: 15px 40px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.shop-form-container button.btn-submit:hover {
+    background-color: #000;
+}
+
+.form-group input[type="file"] {
+    padding: 12px;
+    background-color: #f8f9fa;
+}
+
+
+/* =========================================
+   6. 반응형 (Mobile)
+   ========================================= */
+
+@media (max-width: 768px) {
+    .sub-visual { height: 300px; }
+    .sub-visual-content h2 { font-size: 2rem; }
+    .sub-content-container { padding: 40px 20px; }
+
+    .shop-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+        gap: 20px;
+    }
+
+    /* 검색바 반응형 */
+    .shop-search-bar { padding: 15px; }
+    .search-inputs { flex-direction: column; }
+    .search-inputs input[type="text"] { width: 100%; }
+    .btn-search { width: 100%; }
+
+    .shop-form-container {
+        padding: 20px;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 0.95rem;
+    }
+
+    .img-preview {
+        max-width: 300px;
+        max-height: 300px;
+        margin-top: 10px;
+        display: none;
+        border: 1px solid #ddd;
+    }
+}
